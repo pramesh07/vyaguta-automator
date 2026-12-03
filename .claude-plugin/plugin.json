@@ -2,5 +2,16 @@
   "name": "vyaguta",
   "version": "0.1.0",
   "description": "Fill your Vyaguta worklogs from Google Calendar, and review/approve your reportees' worklogs and leaves",
-  "author": { "name": "Pramesh Karmacharya" }
+  "author": {
+    "name": "Pramesh Karmacharya"
+  },
+  "license": "LicenseRef-Proprietary",
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "vyaguta.lftechnology.com",
+      "accounts.google.com",
+      "registry.npmjs.org"
+    ]
+  }
 }

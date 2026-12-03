@@ -2,6 +2,7 @@
 name: fill-worklog
 description: Fill missing Vyaguta worklogs using Google Calendar events as the source. Use when the user asks to fill, sync, or check missing worklogs/attendance for a date or range.
 argument-hint: "[from] [to]  (YYYY-MM-DD, default: 1st of this month .. today)"
+allowed-tools: Read(~/.config/vyaguta/**), Write(~/.config/vyaguta/**), Edit(~/.config/vyaguta/**), mcp__plugin_vyaguta_playwright__browser_navigate, mcp__plugin_vyaguta_playwright__browser_snapshot, mcp__plugin_vyaguta_playwright__browser_evaluate, mcp__plugin_vyaguta_playwright__browser_wait_for, mcp__plugin_vyaguta_playwright__browser_tabs, mcp__playwright__browser_navigate, mcp__playwright__browser_snapshot, mcp__playwright__browser_evaluate, mcp__playwright__browser_wait_for, mcp__playwright__browser_tabs
 ---
 
 # Fill missing Vyaguta worklogs

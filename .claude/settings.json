@@ -12,8 +12,9 @@
       "mcp__playwright__browser_console_messages",
       "mcp__playwright__browser_wait_for",
       "mcp__playwright__browser_tabs",
-      "Read(.claude/skills/**)",
-      "Edit(.claude/skills/fill-worklog/api.md)"
+      "Read(skills/**)",
+      "Read(~/.config/vyaguta/**)",
+      "Edit(~/.config/vyaguta/**)"
     ]
   }
 }

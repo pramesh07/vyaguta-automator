@@ -1,5 +1,13 @@
 {
   "name": "vyaguta-tools",
-  "owner": { "name": "Pramesh Karmacharya" },
-  "plugins": [{ "name": "vyaguta", "source": "./" }]
+  "description": "Leapfrog-internal Claude Code plugins for Vyaguta: fill worklogs from Google Calendar and approve reportees' worklogs and leaves.",
+  "owner": {
+    "name": "Pramesh Karmacharya"
+  },
+  "plugins": [
+    {
+      "name": "vyaguta",
+      "source": "./"
+    }
+  ]
 }

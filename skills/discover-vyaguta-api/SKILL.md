@@ -1,6 +1,7 @@
 ---
 name: discover-vyaguta-api
 description: Explore the Vyaguta platform in a browser, capture the network calls behind worklogs, leaves and holidays, and record them in the fill-worklog skill's api.md. Use when api.md has TODOs, or when Vyaguta's API seems to have changed.
+allowed-tools: Read(~/.config/vyaguta/**), Write(~/.config/vyaguta/**), Edit(~/.config/vyaguta/**), mcp__plugin_vyaguta_playwright__browser_navigate, mcp__plugin_vyaguta_playwright__browser_navigate_back, mcp__plugin_vyaguta_playwright__browser_snapshot, mcp__plugin_vyaguta_playwright__browser_take_screenshot, mcp__plugin_vyaguta_playwright__browser_evaluate, mcp__plugin_vyaguta_playwright__browser_network_request, mcp__plugin_vyaguta_playwright__browser_network_requests, mcp__plugin_vyaguta_playwright__browser_console_messages, mcp__plugin_vyaguta_playwright__browser_wait_for, mcp__plugin_vyaguta_playwright__browser_tabs, mcp__playwright__browser_navigate, mcp__playwright__browser_navigate_back, mcp__playwright__browser_snapshot, mcp__playwright__browser_take_screenshot, mcp__playwright__browser_evaluate, mcp__playwright__browser_network_request, mcp__playwright__browser_network_requests, mcp__playwright__browser_console_messages, mcp__playwright__browser_wait_for, mcp__playwright__browser_tabs
 ---
 
 # Discover the Vyaguta worklog API

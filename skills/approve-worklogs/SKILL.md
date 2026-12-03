@@ -2,6 +2,7 @@
 name: approve-worklogs
 description: Review and approve (or reject) the submitted Vyaguta worklogs of employees the user is leave issuer for. Use when the user asks to approve, review, or check pending/submitted worklogs of their team or reportees.
 argument-hint: "[from] [to]  (YYYY-MM-DD, default: 30 days ago .. today)"
+allowed-tools: Read(~/.config/vyaguta/**), mcp__plugin_vyaguta_playwright__browser_navigate, mcp__plugin_vyaguta_playwright__browser_snapshot, mcp__plugin_vyaguta_playwright__browser_evaluate, mcp__plugin_vyaguta_playwright__browser_wait_for, mcp__plugin_vyaguta_playwright__browser_tabs, mcp__playwright__browser_navigate, mcp__playwright__browser_snapshot, mcp__playwright__browser_evaluate, mcp__playwright__browser_wait_for, mcp__playwright__browser_tabs
 ---
 
 # Approve reportees' Vyaguta worklogs
