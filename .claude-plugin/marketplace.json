@@ -1,0 +1,5 @@
+{
+  "name": "vyaguta-tools",
+  "owner": { "name": "Pramesh Karmacharya" },
+  "plugins": [{ "name": "vyaguta", "source": "./" }]
+}

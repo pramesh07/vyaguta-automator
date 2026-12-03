@@ -1,0 +1,6 @@
+{
+  "name": "vyaguta",
+  "version": "0.1.0",
+  "description": "Fill your Vyaguta worklogs from Google Calendar, and review/approve your reportees' worklogs and leaves",
+  "author": { "name": "Pramesh Karmacharya" }
+}

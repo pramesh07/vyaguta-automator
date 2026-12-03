@@ -1,0 +1,8 @@
+# Playwright MCP snapshots/logs (contain Vyaguta page data)
+.playwright-mcp/
+
+# Local Claude Code state
+.claude/settings.local.json
+.claude/.cc-writes/
+
+.DS_Store
