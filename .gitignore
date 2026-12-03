@@ -1,4 +1,4 @@
-# Playwright MCP snapshots/logs (contain Vyaguta page data)
+# Leftover Playwright MCP snapshots from older versions (contain Vyaguta page data)
 .playwright-mcp/
 
 # Local Claude Code state

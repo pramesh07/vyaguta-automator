@@ -1,7 +1,7 @@
 ---
 name: discover-vyaguta-api
 description: Explore the Vyaguta platform in a browser, capture the network calls behind worklogs, leaves and holidays, and record them in the fill-worklog skill's api.md. Use when api.md has TODOs, or when Vyaguta's API seems to have changed.
-allowed-tools: Read(~/.config/vyaguta/**), Write(~/.config/vyaguta/**), Edit(~/.config/vyaguta/**), mcp__plugin_vyaguta_playwright__browser_navigate, mcp__plugin_vyaguta_playwright__browser_navigate_back, mcp__plugin_vyaguta_playwright__browser_snapshot, mcp__plugin_vyaguta_playwright__browser_take_screenshot, mcp__plugin_vyaguta_playwright__browser_evaluate, mcp__plugin_vyaguta_playwright__browser_network_request, mcp__plugin_vyaguta_playwright__browser_network_requests, mcp__plugin_vyaguta_playwright__browser_console_messages, mcp__plugin_vyaguta_playwright__browser_wait_for, mcp__plugin_vyaguta_playwright__browser_tabs, mcp__playwright__browser_navigate, mcp__playwright__browser_navigate_back, mcp__playwright__browser_snapshot, mcp__playwright__browser_take_screenshot, mcp__playwright__browser_evaluate, mcp__playwright__browser_network_request, mcp__playwright__browser_network_requests, mcp__playwright__browser_console_messages, mcp__playwright__browser_wait_for, mcp__playwright__browser_tabs
+allowed-tools: Read(~/.config/vyaguta/**), Write(~/.config/vyaguta/**), Edit(~/.config/vyaguta/**), mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__navigate, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__read_page, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page, mcp__Claude_Browser__read_network_requests, mcp__Claude_Browser__read_console_messages, mcp__claude-in-chrome__read_network_requests, mcp__claude-in-chrome__read_console_messages
 ---
 
 # Discover the Vyaguta worklog API
@@ -9,11 +9,12 @@ allowed-tools: Read(~/.config/vyaguta/**), Write(~/.config/vyaguta/**), Edit(~/.
 Goal: record real endpoints, auth format and payloads, captured from the app's own network traffic,
 in `~/.config/vyaguta/api-overrides.md`. Do **not** edit the plugin's
 [../fill-worklog/api.md](../fill-worklog/api.md): it lives in the plugin cache and is replaced on every
-update. The other skills read the overrides file after api.md, and the override wins. Uses the Playwright MCP browser tools (`browser_*`).
+update. The other skills read the overrides file after api.md, and the override wins. Uses Claude's own
+browser (the built-in browser, else Claude in Chrome); see "Browser tools" in api.md.
 
 ## Rules
 - Login: open https://vyaguta.lftechnology.com/attendance in the browser and let the user sign in
-  themselves (Google SSO). Do not ask for their password. The browser profile keeps the session.
+  themselves (Google SSO). Do not ask for their password. The browser keeps the session.
 - If the user gave a token instead, read it from env var `VYAGUTA_TOKEN`. Never print it.
 - Never write a token, cookie, or other secret value into any file or into chat.
   Record only the auth *format* (e.g. `Authorization: Bearer <token>`) and where the app keeps it
@@ -27,11 +28,13 @@ update. The other skills read the overrides file after api.md, and the override 
 2. Visit the worklogs page listed under "Known UI pages" in api.md, change the date range or
    month once, and open the leave and holiday views if they exist. Check whether the ID in the
    worklogs URL is the user's employee ID and which API calls use it.
-3. After each view, list network requests (`browser_network_requests`). Keep the XHR/fetch calls
-   to the API host; ignore static assets and analytics.
+3. After each view, list network requests (`read_network_requests`, filter with `urlPattern: "/api/"`;
+   pass a `requestId` to read one response body). Keep the XHR/fetch calls to the API host; ignore static
+   assets and analytics. Changing the month or opening views may need clicks, which ask the user's
+   permission; alternatively navigate straight to the view's URL.
 4. For each relevant call, record: method, full path, query params, auth header format, and a
    trimmed response example (2-3 items, personal data replaced with placeholders).
-   Use `browser_evaluate` with `fetch` inside the page to re-run a GET when you need the body.
+   Use `javascript_tool` with `fetch` inside the page to re-run a GET when you need the body.
 5. Find where the access token lives (localStorage/sessionStorage key or cookie) and whether the
    API accepts it as a bearer header. Note the token lifetime if visible (e.g. JWT `exp`).
 6. Find the projects/tasks lookup endpoint if creating a worklog needs project or task IDs.

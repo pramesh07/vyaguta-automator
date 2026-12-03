@@ -14,15 +14,41 @@ API bases (from the bundle's env config):
 - Worklog for one day: https://vyaguta.lftechnology.com/attendance/worklogs/<worklogId>
   (the number is a **per-day worklog record ID**, not the employee ID)
 
+## Browser tools
+The skills drive Claude's own browser. No Playwright, Node.js or separate MCP server is needed.
+- **Built-in browser** (Claude desktop app, tools `mcp__Claude_Browser__*`): use this when it's available.
+  Its sign-ins persist between sessions, so the user logs in to Vyaguta once.
+- **Claude in Chrome** (tools `mcp__claude-in-chrome__*`, e.g. Claude Code CLI started with `--chrome`):
+  use it only when the built-in browser isn't in the session. Start with `tabs_context_mcp` and work in a
+  tab you created (`tabs_create_mcp`).
+- If neither is available, tell the user and stop (or use `VYAGUTA_TOKEN` with curl if it is set).
+
+| Need | Built-in browser | Claude in Chrome |
+|---|---|---|
+| Open a page (opens the pane if needed) | `navigate` | `navigate` |
+| Run `fetch` in the page (API calls) | `javascript_tool` | `javascript_tool` |
+| Read the page / check login | `get_page_text`, `read_page` | `get_page_text`, `read_page` |
+| List tabs | `tabs_context` | `tabs_context_mcp` |
+| Network calls / console (discovery only) | `read_network_requests`, `read_console_messages` | `read_network_requests`, `read_console_messages` |
+
+- `javascript_tool` evaluates code with REPL semantics: top-level `await` works and the **last expression
+  is the result**. Write an async IIFE and end with it, e.g.
+  `(async () => { const r = await fetch('/api/core/me/info?types=user', {headers:{Authorization:'Bearer '+tok}}); return {status:r.status, id:(await r.json()).data.user.id}; })()`.
+  Return only the fields you need (never tokens), and keep results small.
+- The page must be on `https://vyaguta.lftechnology.com` (same origin) before calling `fetch`. If it shows the
+  Google sign-in page instead, ask the user to sign in there and say when it's done. Never type credentials.
+- To wait, `await new Promise(r => setTimeout(r, 2000))` inside the script, or re-check with `get_page_text`.
+- If a site needs the user's approval in the pane, let them approve it. Don't retry a declined site.
+
 ## Auth
 - Header: `Authorization: Bearer <accessToken>` (confirmed: curl with `$VYAGUTA_TOKEN` gets 200).
 - In the browser the app keeps tokens in **cookies** `accessToken` and `refreshToken` (path `/`).
-  So in browser mode, read with `document.cookie` (cookie `accessToken`). Never print it.
+  So in browser mode, read with `document.cookie` (cookie `accessToken`) inside `javascript_tool`. Never print it.
 - The access token is a JWT with a **short lifetime (~15-20 min)**, claims `data, exp, iat`.
   Check `exp` before a batch of writes. On 401 the app refreshes with
   `POST /api/auth/token` body `{ "refreshToken": "<refreshToken>", "clientId": "lms" }` → `{ accessToken }`.
   **User preference:** when the token is expired (or about to be), refresh it this way instead of asking
-  the user to log in again. Do it inside the page (`browser_evaluate`), read `refreshToken` from the cookie,
+  the user to log in again. Do it inside the page (`javascript_tool`), read `refreshToken` from the cookie,
   and write the new `accessToken` (and `refreshToken` if returned) back to the cookies (path `/`) so the app's
   session stays valid. Never return the token values from the evaluate call.
 - Not logged in → app redirects to Google SSO (`/api/auth/google-callback`).

@@ -2,7 +2,7 @@
 name: fill-worklog
 description: Fill missing Vyaguta worklogs using Google Calendar events as the source. Use when the user asks to fill, sync, or check missing worklogs/attendance for a date or range.
 argument-hint: "[from] [to]  (YYYY-MM-DD, default: 1st of this month .. today)"
-allowed-tools: Read(~/.config/vyaguta/**), Write(~/.config/vyaguta/**), Edit(~/.config/vyaguta/**), mcp__plugin_vyaguta_playwright__browser_navigate, mcp__plugin_vyaguta_playwright__browser_snapshot, mcp__plugin_vyaguta_playwright__browser_evaluate, mcp__plugin_vyaguta_playwright__browser_wait_for, mcp__plugin_vyaguta_playwright__browser_tabs, mcp__playwright__browser_navigate, mcp__playwright__browser_snapshot, mcp__playwright__browser_evaluate, mcp__playwright__browser_wait_for, mcp__playwright__browser_tabs
+allowed-tools: Read(~/.config/vyaguta/**), Write(~/.config/vyaguta/**), Edit(~/.config/vyaguta/**), mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__navigate, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__read_page, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__read_page
 ---
 
 # Fill missing Vyaguta worklogs
@@ -18,9 +18,10 @@ Per-user settings (project, fallback note): `~/.config/vyaguta/config.json`, des
 - Auth, in this order:
   1. If env var `VYAGUTA_TOKEN` is set, use it only inside `curl` calls,
      e.g. `-H "Authorization: Bearer $VYAGUTA_TOKEN"`.
-  2. Otherwise use the logged-in browser session: open Vyaguta with the Playwright browser tools
-     and make the API calls with `browser_evaluate` running `fetch` inside the page, reading the
-     token from where api.md says the app keeps it. If not logged in, ask the user to log in there.
+  2. Otherwise use the logged-in session in Claude's own browser (see "Browser tools" in api.md:
+     the built-in browser, else Claude in Chrome). Open Vyaguta with `navigate` and make the API calls
+     with `javascript_tool` running `fetch` inside the page, reading the token from where api.md says
+     the app keeps it. If not logged in, ask the user to log in there.
   Never print, echo, return, or write the token into files, in either mode.
 - Never create a worklog before the user has approved the exact list. Dry-run first, always.
 - Never remove or change existing tasks. A PUT **replaces the day's whole task list**, so every

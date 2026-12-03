@@ -14,8 +14,8 @@ You don't have to type the commands. Asking "fill my worklogs for this week" or 
 
 ## Requirements
 
-- **Claude Code**, with Node.js available (the plugin starts the Playwright MCP server with `npx`).
-- **Google Chrome**: the plugin drives a Chrome window to use your Vyaguta login.
+- **Claude's own browser**, no extra install. In the Claude desktop app (Code tab) the skills use the
+  built-in browser pane. In the Claude Code CLI, use Claude in Chrome (start with `claude --chrome`).
 - **Google Calendar connector** (only for `fill-worklog`): connect it in claude.ai → Settings → Connectors,
   or run `/mcp` in Claude Code.
 - An LF Vyaguta account. The approve commands only show people you are the leave issuer for.
@@ -33,8 +33,9 @@ To try a local checkout without installing: `claude --plugin-dir /path/to/vaygut
 
 ## First run
 
-1. **Log in.** The first command opens Vyaguta in a Chrome window. Sign in with Google there.
-   The plugin's browser profile remembers the session, and the access token refreshes automatically.
+1. **Log in.** The first command opens Vyaguta in Claude's browser (the built-in pane, or a Chrome tab with
+   Claude in Chrome). Approve the site if asked, then sign in with Google there. The browser remembers the
+   session, and the access token refreshes automatically.
    Claude never sees or stores your password, and never prints or saves tokens.
 2. **Pick your project** (`fill-worklog` only). It lists your active Vyaguta projects, asks which one to log
    to and what the default note should be, then saves your answer to `~/.config/vyaguta/config.json`:
@@ -55,9 +56,9 @@ To try a local checkout without installing: `claude --plugin-dir /path/to/vaygut
   are still `PENDING`, and skips locked weeks. On morale days it asks for your mood and never picks one.
 - Rejections always ask you for the reason. The plugin never makes one up.
 - The approve commands only touch records where **you** are the leave issuer.
-- The skills pre-approve the Playwright browser tools they need (`allowed-tools`), so you won't be prompted
-  for each call. That includes `browser_evaluate`, which sends the API calls. The confirmation step in each
-  command is the safeguard.
+- The skills pre-approve the read-only browser tools they need plus `javascript_tool` (`allowed-tools`), so
+  you won't be prompted for each call. `javascript_tool` sends the API calls, so the confirmation step in each
+  command is the safeguard. Clicks and typing are not pre-approved.
 
 ## Optional: token instead of browser
 
@@ -66,8 +67,8 @@ If you set `VYAGUTA_TOKEN` (the `accessToken` cookie from a logged-in Vyaguta ta
 
 ## Troubleshooting
 
-- **"Browser is already in use"**: another Claude Code session has the Playwright browser open. Close that
-  session, or stop the leftover Chrome with `pkill -f mcp-chrome`.
+- **"No browser available"**: in the CLI, restart with `claude --chrome` (needs the Claude in Chrome
+  extension), or use the desktop app's Code tab. Setting `VYAGUTA_TOKEN` also works without a browser.
 - **An API call returns 404 or the wrong shape**: Vyaguta changed. Run `/vyaguta:discover-vyaguta-api`.
   It writes its findings to `~/.config/vyaguta/api-overrides.md`, which takes priority over the bundled
   reference. Please send the changes back to this repo (see below).
@@ -77,7 +78,6 @@ If you set `VYAGUTA_TOKEN` (the `accessToken` cookie from a logged-in Vyaguta ta
 ```
 .claude-plugin/plugin.json        plugin manifest (bump "version" on every release)
 .claude-plugin/marketplace.json   lets people install from this repo
-.mcp.json                         Playwright MCP server
 skills/fill-worklog/api.md        Vyaguta API reference shared by all skills
 skills/*/SKILL.md                 one folder per command
 ```
